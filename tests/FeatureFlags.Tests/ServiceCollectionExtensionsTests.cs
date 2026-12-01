@@ -2,11 +2,11 @@
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Shouldly;
@@ -62,7 +62,10 @@ public class ServiceCollectionExtensionsTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = "https://example.com", EnvironmentName = "env", ProductName = "prod",
+            ApiKey = "key",
+            BaseUrl = "https://example.com",
+            EnvironmentName = "env",
+            ProductName = "prod",
         };
 
         // Act

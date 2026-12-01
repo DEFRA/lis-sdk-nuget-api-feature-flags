@@ -2,16 +2,19 @@
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags;
+namespace Defra.Livestock.Sdk.FeatureFlags;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Mappers;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Models;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Mappers;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
+using Defra.Livestock.Sdk.FeatureFlags.Models;
 
-public class FeatureFlagService : IFeatureFlagService
+/// <summary>
+/// Retrieves feature flag statuses from the feature flag API, caching the results.
+/// </summary>
+internal sealed class FeatureFlagService : IFeatureFlagService
 {
     private readonly ICachingService cachingService;
     private readonly IFeatureFlagHttpClient featureFlagHttpClient;

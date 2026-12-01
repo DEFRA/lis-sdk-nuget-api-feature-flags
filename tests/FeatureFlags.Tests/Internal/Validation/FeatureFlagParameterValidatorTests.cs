@@ -1,11 +1,11 @@
-﻿// <copyright file="FeatureFlagParameterValidatorTests.cs" company="Defra">
+// <copyright file="FeatureFlagParameterValidatorTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests.Internal.Validation;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests.Internal.Validation;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
 using Shouldly;
 using Xunit;
 

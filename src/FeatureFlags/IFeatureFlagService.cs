@@ -1,11 +1,14 @@
-﻿// <copyright file="IFeatureFlagService.cs" company="Defra">
+// <copyright file="IFeatureFlagService.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags;
+namespace Defra.Livestock.Sdk.FeatureFlags;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Models;
+using Defra.Livestock.Sdk.FeatureFlags.Models;
 
+/// <summary>
+/// Retrieves feature flag statuses for the configured product and environment.
+/// </summary>
 public interface IFeatureFlagService
 {
     /// <summary>

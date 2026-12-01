@@ -1,24 +1,18 @@
 <Project>
-  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))"/>
 
-  <!-- Test project identification-->
+  <!--
+    - CS1591: test classes and methods are not yet XML-documented.
+    - CA2201: tests deliberately throw general exception types to exercise exception wrapping.
+    - CA1873: tests verify ILogger.Log calls through NSubstitute argument matchers.
+  -->
   <PropertyGroup>
-    <IsTestProject>true</IsTestProject>
-    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CS1591;CA2201;CA1873</NoWarn>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Using Include="Xunit" />
-    <Using Include="Xunit.v3" />
-    <Using Include="Shouldly" />
-  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
-    <PackageReference Include="xunit.v3.mtp-v2" />
     <PackageReference Include="NSubstitute" />
-    <PackageReference Include="Shouldly" />
   </ItemGroup>
-
 </Project>

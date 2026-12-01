@@ -2,17 +2,20 @@
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags;
+namespace Defra.Livestock.Sdk.FeatureFlags;
 
 using System;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
+/// <summary>
+/// Registers the feature flag services with dependency injection.
+/// </summary>
 public static class ServiceCollectionExtensions
 {
     /// <summary>

@@ -1,11 +1,11 @@
-﻿// <copyright file="CachingServiceTests.cs" company="Defra">
+// <copyright file="CachingServiceTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests.Internal.Caching;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests.Internal.Caching;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 using NSubstitute;

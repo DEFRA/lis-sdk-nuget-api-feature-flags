@@ -1,12 +1,12 @@
-﻿// <copyright file="FeatureFlagMapperTests.cs" company="Defra">
+// <copyright file="FeatureFlagMapperTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests.Internal.Mappers;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests.Internal.Mappers;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client.Contract.Responses;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client.Contract.Responses.Common;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Mappers;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client.Contract.Responses;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client.Contract.Responses.Common;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Mappers;
 using Shouldly;
 using Xunit;
 
@@ -24,7 +24,7 @@ public class FeatureFlagMapperTests
             Features =
             [
                 new FeatureFlagStatusResponse { FlagName = "Flag1", FlagEnabled = true },
-                new FeatureFlagStatusResponse { FlagName = "Flag2", FlagEnabled = false }
+                new FeatureFlagStatusResponse { FlagName = "Flag2", FlagEnabled = false },
             ],
         };
 

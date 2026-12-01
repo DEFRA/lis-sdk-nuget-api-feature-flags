@@ -1,8 +1,8 @@
-﻿// <copyright file="ICachingService.cs" company="Defra">
+// <copyright file="ICachingService.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
 
 internal interface ICachingService
 {

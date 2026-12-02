@@ -1,4 +1,4 @@
-﻿// <copyright file="FeatureFlagStatus.cs" company="Defra">
+// <copyright file="FeatureFlagStatus.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

@@ -14,9 +14,6 @@ tab_width = 4
 trim_trailing_whitespace = false
 
 [*.cs]
-# Existing sources mix UTF-8 with and without a BOM; don't rewrite either
-charset = unset
-
 # File header (required by SA1633)
 file_header_template = <copyright file="${File.FileName}" company="Defra">\nCopyright (c) Defra. All rights reserved.\n</copyright>\n\n
 
@@ -119,9 +116,6 @@ dotnet_diagnostic.CA1707.severity = none
 # XML, project and config files
 [*.{xml,config,csproj,props,targets,nuspec,resx,slnx,yml,yaml}]
 indent_size = 2
-
-[*.csproj]
-charset = unset
 resharper_xml_space_before_self_closing = true
 ij_xml_space_inside_empty_tag = true
 

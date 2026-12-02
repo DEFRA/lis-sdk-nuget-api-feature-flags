@@ -1,4 +1,4 @@
-﻿// <copyright file="FeatureFlagOptionsValidatorTests.cs" company="Defra">
+// <copyright file="FeatureFlagOptionsValidatorTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

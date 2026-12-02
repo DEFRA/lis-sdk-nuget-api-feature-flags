@@ -1,4 +1,4 @@
-﻿// <copyright file="FeatureFlagQueryException.cs" company="Defra">
+// <copyright file="FeatureFlagQueryException.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

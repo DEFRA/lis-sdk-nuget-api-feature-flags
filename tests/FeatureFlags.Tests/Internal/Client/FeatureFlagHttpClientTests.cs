@@ -1,4 +1,4 @@
-﻿// <copyright file="FeatureFlagHttpClientTests.cs" company="Defra">
+// <copyright file="FeatureFlagHttpClientTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

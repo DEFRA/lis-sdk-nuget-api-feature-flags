@@ -1,4 +1,4 @@
-﻿// <copyright file="ICachingService.cs" company="Defra">
+// <copyright file="ICachingService.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

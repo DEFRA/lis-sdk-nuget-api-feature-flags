@@ -1,4 +1,4 @@
-// <copyright file="CachingService.cs" company="Defra">
+﻿// <copyright file="CachingService.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 

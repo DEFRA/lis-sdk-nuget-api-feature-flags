@@ -191,7 +191,7 @@ rather than merging `main` in.
 ## Contributing to this project
 
 - Follow the [Defra software development standards](https://github.com/DEFRA/software-development-standards).
-- Code style is configured in `.editorconfig` and `stylecop.json`, with StyleCop and .NET analyzers enabled during builds. Warnings are treated as errors. Every `.cs` file needs the Defra copyright header (SA1633); `.editorconfig` supplies the template so IDEs add it automatically. Run `dotnet format FeatureFlags.slnx --verify-no-changes` to check formatting locally.
+- Code style is configured in `.editorconfig` and `stylecop.json`, with StyleCop and .NET analyzers enabled during builds. Warnings are treated as errors. Save files as UTF-8 without a BOM, with LF line endings. Every `.cs` file needs the Defra copyright header (SA1633); `.editorconfig` supplies the template so IDEs add it automatically. Run `dotnet format FeatureFlags.slnx --verify-no-changes` to check formatting locally.
 - Open a pull request against `main`. CI must pass and the Sonar quality gate must be green before merge.
 
 ## Licence

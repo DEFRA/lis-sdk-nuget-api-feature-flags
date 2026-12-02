@@ -1,4 +1,4 @@
-# lis-sdk-nuget-api-feature-flags
+# lis-sdk-nuget-feature-flags
 
 Part of the Livestock Information Service (LIS), which lets livestock keepers, owners, agents and
 delegates record and manage their animals.
@@ -13,7 +13,7 @@ Used by: LIS .NET services that need to evaluate feature flags.
 dotnet add package Defra.Livestock.Sdk.FeatureFlags
 ```
 
-The project produces the `Defra.Livestock.Sdk.FeatureFlags` package and targets `net10.0`. Its runtime dependencies are `Microsoft.Extensions.Caching.Memory`, `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Http`, `Microsoft.Extensions.Logging.Abstractions` and `Microsoft.Extensions.Options`. Publishing is configured in the [tag-triggered workflow](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/.github/workflows/publish.yml) and [composite NuGet action](https://github.com/DEFRA/lis-github-actions/blob/5f5557f64c1344efb6ed44e482452f9cfe6bea51/actions/publish-nuget/action.yml).
+The project produces the `Defra.Livestock.Sdk.FeatureFlags` package and targets `net10.0`. Its runtime dependencies are `Microsoft.Extensions.Caching.Memory`, `Microsoft.Extensions.DependencyInjection.Abstractions`, `Microsoft.Extensions.Http`, `Microsoft.Extensions.Logging.Abstractions` and `Microsoft.Extensions.Options`. Publishing is configured in the [tag-triggered workflow](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/.github/workflows/publish.yml) and [composite NuGet action](https://github.com/DEFRA/lis-github-actions/blob/5f5557f64c1344efb6ed44e482452f9cfe6bea51/actions/publish-nuget/action.yml).
 
 ## Usage
 
@@ -119,7 +119,7 @@ The SDK logs each request to the feature flag API through the `ILogger` register
 
 ## Prerequisites
 
-- .NET 10 SDK (the project targets `net10.0`). SDK selection and the Microsoft Testing Platform runner are configured in [global.json](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/global.json).
+- .NET 10 SDK (the project targets `net10.0`). SDK selection and the Microsoft Testing Platform runner are configured in [global.json](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/global.json).
 - To try a change in a consuming service: a local clone of [lis-dev](https://github.com/DEFRA/lis-dev), which runs a local NuGet server
 
 ## Setup
@@ -167,12 +167,12 @@ GitHub Actions use the composite actions under `actions/` in `DEFRA/lis-github-a
 
 | Workflow | Trigger | Configured behaviour |
 |---|---|---|
-| [Prerelease](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/.github/workflows/prerelease.yml) | Push to `feature/**` or `hotfix/**` | Calculate a prerelease version, validate and run Sonar analysis, then tag the commit when validation succeeds and the quality gate passes |
-| [Pull Request Validation](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/.github/workflows/pull-request.yml) | Pull request opened, updated or reopened against `main` | Calculate a prospective version, validate and run Sonar analysis; aggregate the job results into a required check |
-| [Release](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/.github/workflows/release.yml) | Pull request merged into `main` | Calculate a stable version, validate and run Sonar analysis, then tag the merged commit when validation succeeds and the quality gate passes |
-| [Publish](https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags/blob/main/.github/workflows/publish.yml) | Push of a tag matching `*.*.*` | Run the central composite NuGet publishing action in a local job |
+| [Prerelease](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/.github/workflows/prerelease.yml) | Push to `feature/**` or `hotfix/**` | Calculate a prerelease version, validate and run Sonar analysis, then tag the commit when validation succeeds and the quality gate passes |
+| [Pull Request Validation](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/.github/workflows/pull-request.yml) | Pull request opened, updated or reopened against `main` | Calculate a prospective version, validate and run Sonar analysis; aggregate the job results into a required check |
+| [Release](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/.github/workflows/release.yml) | Pull request merged into `main` | Calculate a stable version, validate and run Sonar analysis, then tag the merged commit when validation succeeds and the quality gate passes |
+| [Publish](https://github.com/DEFRA/lis-sdk-nuget-feature-flags/blob/main/.github/workflows/publish.yml) | Push of a tag matching `*.*.*` | Run the central composite NuGet publishing action in a local job |
 
-NuGet's trusted publishing policy must use repository owner `DEFRA`, repository `lis-sdk-nuget-api-feature-flags`, workflow filename `publish.yml`, and environment `release`. The `NUGET_USERNAME` secret identifies the policy creator. The publishing job stays in this repository because NuGet rejects authentication inside a reusable workflow hosted in another repository.
+NuGet's trusted publishing policy must use repository owner `DEFRA`, repository `lis-sdk-nuget-feature-flags`, workflow filename `publish.yml`, and environment `release`. The `NUGET_USERNAME` secret identifies the policy creator. The publishing job stays in this repository because NuGet rejects authentication inside a reusable workflow hosted in another repository.
 
 Publishing requires an artifact built from the tagged commit by a successful prerelease or release workflow. The artifact records its commit, version, workflow run and attempt; publishing waits for that attempt to finish successfully before authenticating with NuGet.
 

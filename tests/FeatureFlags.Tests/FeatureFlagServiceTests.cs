@@ -1,14 +1,14 @@
-﻿// <copyright file="FeatureFlagServiceTests.cs" company="Defra">
+// <copyright file="FeatureFlagServiceTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client.Contract.Responses;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Models;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client.Contract.Responses;
+using Defra.Livestock.Sdk.FeatureFlags.Models;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 using Shouldly;
@@ -36,7 +36,7 @@ public class FeatureFlagServiceTests
 
         var cachedStatus = new FeatureFlagStatus { FlagName = flagName, FlagEnabled = true, Success = true };
 
-        this.cachingService.GetOrSetAsync(
+        cachingService.GetOrSetAsync(
                 $"flag_{groupName}_{flagName}",
                 Arg.Any<Func<Task<FeatureFlagStatus>>>())
             .Returns(cachedStatus);
@@ -64,7 +64,9 @@ public class FeatureFlagServiceTests
 
         var clientResponse = new GetFeatureFlagStatusResponse
         {
-            FlagName = flagName, FlagEnabled = true, Success = true,
+            FlagName = flagName,
+            FlagEnabled = true,
+            Success = true,
         };
 
         cachingService.GetOrSetAsync(
@@ -129,7 +131,10 @@ public class FeatureFlagServiceTests
 
         var clientResponse = new GetFeatureFlagGroupStatusResponse
         {
-            GroupName = groupName, GroupEnabled = true, Success = true, Features = [],
+            GroupName = groupName,
+            GroupEnabled = true,
+            Success = true,
+            Features = [],
         };
 
         cachingService.GetOrSetAsync(

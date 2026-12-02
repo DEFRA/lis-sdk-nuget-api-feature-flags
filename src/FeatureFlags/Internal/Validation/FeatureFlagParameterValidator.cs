@@ -1,10 +1,10 @@
-﻿// <copyright file="FeatureFlagParameterValidator.cs" company="Defra">
+// <copyright file="FeatureFlagParameterValidator.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
 
 internal static class FeatureFlagParameterValidator
 {

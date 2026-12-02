@@ -1,10 +1,10 @@
-﻿// <copyright file="CachingService.cs" company="Defra">
+// <copyright file="CachingService.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Caching;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Caching;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 
@@ -22,7 +22,7 @@ internal class CachingService : ICachingService
     public async Task<T> GetOrSetAsync<T>(string key, Func<Task<T>> valueFactory)
     {
         var enrichedCacheKey = $"cache_{options.Value.ProductName}_{options.Value.EnvironmentName}_{key}";
-        var cacheTimeoutSeconds = this.options.Value.CacheTimeoutSeconds;
+        var cacheTimeoutSeconds = options.Value.CacheTimeoutSeconds;
 
         if (memoryCache.TryGetValue(enrichedCacheKey, out T? value))
         {

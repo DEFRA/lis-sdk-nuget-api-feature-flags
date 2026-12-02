@@ -2,22 +2,26 @@
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
 
 using System.Net.Http.Json;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client.Contract.Responses;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client.Contract.Responses;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-internal class FeatureFlagHttpClient : IFeatureFlagHttpClient
+/// <summary>
+/// Calls the feature flag API over HTTP.
+/// </summary>
+internal partial class FeatureFlagHttpClient : IFeatureFlagHttpClient
 {
     private const string FailedToDeserializeResponse = "Failed to deserialize response";
 
     private static readonly System.Text.Json.JsonSerializerOptions JsonSerializerOptions = new()
     {
-        PropertyNameCaseInsensitive = true, PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.SnakeCaseLower,
+        PropertyNameCaseInsensitive = true,
+        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.SnakeCaseLower,
     };
 
     private readonly HttpClient client;
@@ -40,11 +44,7 @@ internal class FeatureFlagHttpClient : IFeatureFlagHttpClient
     {
         var relativeUrl = $"evaluate/{Uri.EscapeDataString(groupName)}";
 
-        logger.LogInformation(
-            "Sending request to Feature Flag API. BaseUrl: {BaseUrl}, RelativeUrl: {RelativeUrl}, GroupName: {GroupName}",
-            options.Value.BaseUrl,
-            relativeUrl,
-            groupName);
+        LogGroupRequest(options.Value.BaseUrl, relativeUrl, groupName);
 
         var httpRequest = new HttpRequestMessage(HttpMethod.Get, new Uri($"{options.Value.BaseUrl}/{relativeUrl}", UriKind.Absolute));
 
@@ -67,12 +67,7 @@ internal class FeatureFlagHttpClient : IFeatureFlagHttpClient
     {
         var relativeUrl = $"evaluate/{Uri.EscapeDataString(groupName)}/{Uri.EscapeDataString(flagName)}";
 
-        logger.LogInformation(
-            "Sending request to Feature Flag API. BaseUrl: {BaseUrl}, RelativeUrl: {RelativeUrl}, GroupName: {GroupName}, FlagName: {FlagName}",
-            options.Value.BaseUrl,
-            relativeUrl,
-            groupName,
-            flagName);
+        LogFlagRequest(options.Value.BaseUrl, relativeUrl, groupName, flagName);
 
         var httpRequest = new HttpRequestMessage(HttpMethod.Get, new Uri($"{options.Value.BaseUrl}/{relativeUrl}", UriKind.Absolute));
 
@@ -87,6 +82,16 @@ internal class FeatureFlagHttpClient : IFeatureFlagHttpClient
                    cancellationToken: cancellationToken)
                ?? throw new InvalidOperationException(FailedToDeserializeResponse);
     }
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "Sending request to Feature Flag API. BaseUrl: {BaseUrl}, RelativeUrl: {RelativeUrl}, GroupName: {GroupName}")]
+    private partial void LogGroupRequest(string baseUrl, string relativeUrl, string groupName);
+
+    [LoggerMessage(
+        Level = LogLevel.Information,
+        Message = "Sending request to Feature Flag API. BaseUrl: {BaseUrl}, RelativeUrl: {RelativeUrl}, GroupName: {GroupName}, FlagName: {FlagName}")]
+    private partial void LogFlagRequest(string baseUrl, string relativeUrl, string groupName, string flagName);
 
     private void AddHeaders(HttpRequestMessage httpRequest)
     {

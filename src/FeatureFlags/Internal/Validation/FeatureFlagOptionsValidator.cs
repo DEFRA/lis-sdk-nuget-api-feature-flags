@@ -1,10 +1,10 @@
-﻿// <copyright file="FeatureFlagOptionsValidator.cs" company="Defra">
+// <copyright file="FeatureFlagOptionsValidator.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
 using Microsoft.Extensions.Options;
 
 internal class FeatureFlagOptionsValidator : IValidateOptions<FeatureFlagOptions>

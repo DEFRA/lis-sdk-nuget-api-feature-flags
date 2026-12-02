@@ -1,8 +1,8 @@
-﻿// <copyright file="FeatureFlagStatusResponse.cs" company="Defra">
+// <copyright file="FeatureFlagStatusResponse.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client.Contract.Responses.Common;
+namespace Defra.Livestock.Sdk.FeatureFlags.Internal.Client.Contract.Responses.Common;
 
 internal class FeatureFlagStatusResponse
 {

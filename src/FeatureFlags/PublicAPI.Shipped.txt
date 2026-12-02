@@ -1,0 +1,41 @@
+#nullable enable
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.ApiKey.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.ApiKey.set -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.BaseUrl.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.BaseUrl.set -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.CacheTimeoutSeconds.get -> int
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.CacheTimeoutSeconds.set -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.EnvironmentName.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.EnvironmentName.set -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.FeatureFlagOptions() -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.ProductName.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.ProductName.set -> void
+Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions.WithCorrelationId(System.Func<System.Guid>! valueFactory) -> Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions!
+Defra.Livestock.Sdk.FeatureFlags.Exceptions.FeatureFlagParameterException
+Defra.Livestock.Sdk.FeatureFlags.Exceptions.FeatureFlagParameterException.FeatureFlagParameterException(string! message) -> void
+Defra.Livestock.Sdk.FeatureFlags.Exceptions.FeatureFlagQueryException
+Defra.Livestock.Sdk.FeatureFlags.Exceptions.FeatureFlagQueryException.FeatureFlagQueryException(string! message) -> void
+Defra.Livestock.Sdk.FeatureFlags.IFeatureFlagService
+Defra.Livestock.Sdk.FeatureFlags.IFeatureFlagService.GetFeatureFlagGroupStatusAsync(string! groupName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus!>!
+Defra.Livestock.Sdk.FeatureFlags.IFeatureFlagService.GetFeatureFlagStatusAsync(string! groupName, string! flagName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus!>!
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.FeatureFlagGroupStatus() -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.Features.get -> System.Collections.Generic.IReadOnlyList<Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus!>!
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.Features.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.GroupEnabled.get -> bool
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.GroupEnabled.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.GroupName.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.GroupName.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.Success.get -> bool
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagGroupStatus.Success.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.FeatureFlagStatus() -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.FlagEnabled.get -> bool
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.FlagEnabled.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.FlagName.get -> string!
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.FlagName.init -> void
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.Success.get -> bool
+Defra.Livestock.Sdk.FeatureFlags.Models.FeatureFlagStatus.Success.init -> void
+Defra.Livestock.Sdk.FeatureFlags.ServiceCollectionExtensions
+static Defra.Livestock.Sdk.FeatureFlags.ServiceCollectionExtensions.AddFeatureFlags(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<Defra.Livestock.Sdk.FeatureFlags.Configuration.FeatureFlagOptions!>! configureOptions) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

@@ -1,43 +1,24 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
-  <!-- Packability-->
-  <PropertyGroup>
-    <IsPackable>True</IsPackable>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-  </PropertyGroup>
-
-  <!-- Supressions-->
-  <PropertyGroup>
-    <NoWarn>$(NoWarn);1591</NoWarn>
-  </PropertyGroup>
-
-  <!-- Allow test project to access internal types-->
   <ItemGroup>
-    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
-    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
-  <!-- Package Information-->
-  <PropertyGroup>
-    <Title>Defra Livestock API SDK - Feature Flags</Title>
-    <Description>Feature Flags</Description>
-    <RepositoryUrl>https://github.com/DEFRA/lis-sdk-nuget-api-feature-flags</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-  </PropertyGroup>
-
-  <!-- Version Information-->
-  <PropertyGroup>
-    <Version>0.1.0-prerelease.1</Version>
-  </PropertyGroup>
-
-  <!-- Packages-->
   <ItemGroup>
-    <Using Include="Microsoft" />
     <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Http" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+
+  <!-- DynamicProxyGenAssembly2 lets NSubstitute mock internal interfaces. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Defra.Livestock.Sdk.FeatureFlags.Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 </Project>

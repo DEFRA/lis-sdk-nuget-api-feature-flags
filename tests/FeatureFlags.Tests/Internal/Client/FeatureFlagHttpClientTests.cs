@@ -1,13 +1,13 @@
-﻿// <copyright file="FeatureFlagHttpClientTests.cs" company="Defra">
+// <copyright file="FeatureFlagHttpClientTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests.Internal.Client;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests.Internal.Client;
 
 using System.Net;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Exceptions;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Client;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Exceptions;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Client;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using NSubstitute;
@@ -24,6 +24,7 @@ public class FeatureFlagHttpClientTests
     {
         options = Substitute.For<IOptions<FeatureFlagOptions>>();
         logger = Substitute.For<ILogger<FeatureFlagHttpClient>>();
+        logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
 
         options.Value.Returns(new FeatureFlagOptions
         {
@@ -39,7 +40,7 @@ public class FeatureFlagHttpClientTests
     {
         // Arrange
         options.Value.WithCorrelationId(() => correlationId);
-        var expectedCorrelationId = this.correlationId.ToString();
+        var expectedCorrelationId = correlationId.ToString();
 
         var handler = new TestHttpMessageHandler(req =>
         {
@@ -67,7 +68,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var result =
@@ -133,7 +134,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         await featureFlagHttpClient.GetFeatureFlagStatusAsync("G", "F", TestContext.Current.CancellationToken);
@@ -151,7 +152,7 @@ public class FeatureFlagHttpClientTests
 
         var handler = new TestHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK));
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var exception = await Record.ExceptionAsync(() =>
@@ -170,7 +171,7 @@ public class FeatureFlagHttpClientTests
 
         var handler = new TestHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.OK));
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var exception = await Record.ExceptionAsync(() =>
@@ -186,7 +187,7 @@ public class FeatureFlagHttpClientTests
     {
         // Arrange
         options.Value.WithCorrelationId(() => correlationId);
-        var expectedCorrelationId = this.correlationId.ToString();
+        var expectedCorrelationId = correlationId.ToString();
 
         var handler = new TestHttpMessageHandler(req =>
         {
@@ -215,7 +216,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var result =
@@ -259,7 +260,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var result =
@@ -299,7 +300,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var result =
@@ -342,7 +343,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         var result =
@@ -380,7 +381,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act & Assert
         await Should.ThrowAsync<System.Text.Json.JsonException>(async () =>
@@ -415,7 +416,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         await featureFlagHttpClient.GetFeatureFlagStatusAsync(
@@ -454,7 +455,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         await featureFlagHttpClient.GetFeatureFlagGroupStatusAsync(groupName, TestContext.Current.CancellationToken);
@@ -494,7 +495,7 @@ public class FeatureFlagHttpClientTests
         });
 
         var httpClient = new HttpClient(handler);
-        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, this.options, this.logger);
+        var featureFlagHttpClient = new FeatureFlagHttpClient(httpClient, options, logger);
 
         // Act
         await featureFlagHttpClient.GetFeatureFlagStatusAsync("G", "F", TestContext.Current.CancellationToken);
@@ -502,7 +503,7 @@ public class FeatureFlagHttpClientTests
         // Assert - handled in handler
     }
 
-    private class TestHttpMessageHandler : HttpMessageHandler
+    private sealed class TestHttpMessageHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, HttpResponseMessage> handler;
 

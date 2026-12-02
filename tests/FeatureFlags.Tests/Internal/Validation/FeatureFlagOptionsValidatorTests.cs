@@ -1,11 +1,11 @@
-﻿// <copyright file="FeatureFlagOptionsValidatorTests.cs" company="Defra">
+// <copyright file="FeatureFlagOptionsValidatorTests.cs" company="Defra">
 // Copyright (c) Defra. All rights reserved.
 // </copyright>
 
-namespace Defra.Livestock.Sdk.Api.FeatureFlags.Tests.Internal.Validation;
+namespace Defra.Livestock.Sdk.FeatureFlags.Tests.Internal.Validation;
 
-using Defra.Livestock.Sdk.Api.FeatureFlags.Configuration;
-using Defra.Livestock.Sdk.Api.FeatureFlags.Internal.Validation;
+using Defra.Livestock.Sdk.FeatureFlags.Configuration;
+using Defra.Livestock.Sdk.FeatureFlags.Internal.Validation;
 using Shouldly;
 using Xunit;
 
@@ -19,7 +19,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "test", BaseUrl = "https://example.com", EnvironmentName = "Dev", ProductName = "Product",
+            ApiKey = "test",
+            BaseUrl = "https://example.com",
+            EnvironmentName = "Dev",
+            ProductName = "Product",
         };
 
         // Act
@@ -40,7 +43,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = apiKey, BaseUrl = "https://example.com", EnvironmentName = "Dev", ProductName = "Product",
+            ApiKey = apiKey,
+            BaseUrl = "https://example.com",
+            EnvironmentName = "Dev",
+            ProductName = "Product",
         };
 
         // Act
@@ -82,7 +88,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = baseUrl, EnvironmentName = "Dev", ProductName = "Product",
+            ApiKey = "key",
+            BaseUrl = baseUrl,
+            EnvironmentName = "Dev",
+            ProductName = "Product",
         };
 
         // Act
@@ -102,7 +111,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = baseUrl, EnvironmentName = "Dev", ProductName = "Product",
+            ApiKey = "key",
+            BaseUrl = baseUrl,
+            EnvironmentName = "Dev",
+            ProductName = "Product",
         };
 
         // Act
@@ -119,7 +131,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = new string('a', 2001), EnvironmentName = "Dev", ProductName = "Product",
+            ApiKey = "key",
+            BaseUrl = new string('a', 2001),
+            EnvironmentName = "Dev",
+            ProductName = "Product",
         };
 
         // Act
@@ -141,7 +156,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = "https://example.com", EnvironmentName = environmentName, ProductName = "Product",
+            ApiKey = "key",
+            BaseUrl = "https://example.com",
+            EnvironmentName = environmentName,
+            ProductName = "Product",
         };
 
         // Act
@@ -183,7 +201,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = "https://example.com", EnvironmentName = "Dev", ProductName = productName,
+            ApiKey = "key",
+            BaseUrl = "https://example.com",
+            EnvironmentName = "Dev",
+            ProductName = productName,
         };
 
         // Act
@@ -200,7 +221,10 @@ public class FeatureFlagOptionsValidatorTests
         // Arrange
         var options = new FeatureFlagOptions
         {
-            ApiKey = "key", BaseUrl = "https://example.com", EnvironmentName = "Dev", ProductName = new string('a', 51),
+            ApiKey = "key",
+            BaseUrl = "https://example.com",
+            EnvironmentName = "Dev",
+            ProductName = new string('a', 51),
         };
 
         // Act
